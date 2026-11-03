@@ -32,10 +32,12 @@ jobs:
           python -m pip install --upgrade pip
 
       - name: Install Project
+        working-directory: backend
         run: |
           pip install .
 
       - name: Verify FastAPI Imports
+        working-directory: backend
         run: |
           python -c "from app.main import app"
 
@@ -49,6 +51,7 @@ jobs:
         uses: actions/checkout@v4
 
       - name: Build Docker Image
+        working-directory: backend
         run: |
           docker build -t fantasy-api .
 
@@ -62,5 +65,6 @@ jobs:
         uses: actions/checkout@v4
 
       - name: Validate Compose File
+        working-directory: backend
         run: |
           docker compose config
