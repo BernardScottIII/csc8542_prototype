@@ -1,4 +1,4 @@
-name: Build Check
+name: Build Validation
 
 on:
   push:
@@ -12,25 +12,55 @@ on:
       - develop
 
 jobs:
-  build:
+
+  python-validation:
+    name: Python Validation
 
     runs-on: ubuntu-latest
 
     steps:
-
       - name: Checkout Repository
         uses: actions/checkout@v4
 
-      - name: Set Up Python
+      - name: Setup Python
         uses: actions/setup-python@v5
         with:
           python-version: "3.12"
 
-      - name: Install Project
+      - name: Upgrade Pip
         run: |
           python -m pip install --upgrade pip
+
+      - name: Install Project
+        run: |
           pip install .
 
-      - name: Verify Imports
+      - name: Verify FastAPI Imports
         run: |
           python -c "from app.main import app"
+
+  docker-validation:
+    name: Docker Build Validation
+
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Checkout Repository
+        uses: actions/checkout@v4
+
+      - name: Build Docker Image
+        run: |
+          docker build -t fantasy-api .
+
+  compose-validation:
+    name: Docker Compose Validation
+
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Checkout Repository
+        uses: actions/checkout@v4
+
+      - name: Validate Compose File
+        run: |
+          docker compose config
