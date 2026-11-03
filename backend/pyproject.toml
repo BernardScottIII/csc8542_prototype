@@ -1,0 +1,12 @@
+[project]
+name = "fantasy-assistant"
+
+dependencies = [
+    "fastapi",
+    "uvicorn",
+    "sqlalchemy",
+    "redis",
+    "httpx",
+    "python-dotenv",
+    "locust"
+]
