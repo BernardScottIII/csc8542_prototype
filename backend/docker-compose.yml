@@ -19,5 +19,5 @@ services:
       - "1025:1025"
       - "8025:8025"
 
-  volumes:
-    sqlite_data:
+volumes:
+  sqlite_data:
