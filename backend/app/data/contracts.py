@@ -92,3 +92,17 @@ class InjuryEvent(_Model):
     def from_stream_fields(cls, fields: dict[str, str]) -> InjuryEvent:
         """Expects string values: read Redis with decode_responses=True."""
         return cls.model_validate(fields)
+
+class PlayerSnapshot(_Model):
+    """One tracked player in our stored snapshot (internal state)"""
+    player_id: str
+    name: str
+    team: str                                   # players with no team are filtered out
+    position: str
+    injury_status: str | None                   # detection keys on this field only
+    roster_status: str | None
+    injury_body_part: str | None
+    injury_notes: str | None
+    news_updated: AwareDatetime | None
+    gsis_id: str | None                         # nflverse join key for stats
+    injury_since: AwareDatetime | None = None   # set by detector.next_snapshot
