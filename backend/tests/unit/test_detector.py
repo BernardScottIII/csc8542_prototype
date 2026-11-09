@@ -1,12 +1,16 @@
 import json
+from datetime import UTC, datetime
 from pathlib import Path
 
 import pytest
+from pydantic import ValidationError
 
-from app.data.detector import InjuryChange, diff
+from app.data.detector import InjuryChange, diff, next_snapshot
 from app.data.normalize import normalize_players
 
 FIXTURES = Path(__file__).parents[1] / "fixtures"
+T0 = datetime(2026, 11, 5, 23, 0, tzinfo=UTC)   # baseline run
+T1 = datetime(2026, 11, 6, 23, 0, tzinfo=UTC)   # next run
 
 
 def load(name):
@@ -67,3 +71,58 @@ def test_player_in_only_one_snapshot_does_not_emit(before, after):
     new = {pid: p for pid, p in after.items() if pid != "4881"}
     changes = diff(prev, new, followed_ids=set(before))
     assert {c.player_id for c in changes} == {"5892", "4866", "4943"}
+
+
+@pytest.fixture(scope="module")
+def baseline(before):
+    return next_snapshot({}, before, T0)
+
+
+def test_baseline_sets_injury_since_for_injured_players_only(baseline):
+    assert {pid: p.injury_since for pid, p in baseline.items()} == {
+        "4866": T0, "5892": T0, "4881": T0, "4943": T0,
+        "2216": T0, "12534": T0, "8110": T0,
+        "9509": None, "7564": None,
+    }
+
+
+@pytest.mark.parametrize(
+    "player_id, expected",
+    [
+        ("4866", T1),
+        ("5892", T1),
+        ("9509", T1),
+        ("2216", T0),
+        ("12534", T0),
+        ("8110", T0),
+        ("4881", None),
+        ("4943", None),
+        ("7564", None),
+    ],
+    ids=[
+        "questionable-to-out-resets",
+        "out-to-ir-resets",
+        "newly-questionable-starts",
+        "status-only-carries",
+        "notes-only-carries",
+        "body-part-only-carries",
+        "ir-activated-clears",
+        "out-cleared-clears",
+        "healthy-stays-none",
+    ],
+)
+def test_injury_since_on_next_run(baseline, after, player_id, expected):
+    assert next_snapshot(baseline, after, T1)[player_id].injury_since == expected
+
+
+def test_next_snapshot_is_new_players_plus_injury_since(baseline, after):
+    new = {pid: p for pid, p in after.items() if pid != "4881"}
+    result = next_snapshot(baseline, new, T1)
+    assert result.keys() == new.keys()
+    for pid, player in result.items():
+        assert player.model_copy(update={"injury_since": None}) == new[pid]
+
+
+def test_next_snapshot_rejects_naive_now(before):
+    with pytest.raises(ValidationError):
+        next_snapshot({}, before, datetime(2026, 11, 5, 23, 0))
