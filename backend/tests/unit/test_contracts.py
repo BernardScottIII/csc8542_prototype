@@ -1,10 +1,17 @@
 import json
+from datetime import UTC, datetime
 from pathlib import Path
 
 import pytest
 from pydantic import ValidationError
 
-from app.data.contracts import InjuryContext, InjuryEvent, WeeklyStat, context_key
+from app.data.contracts import (
+    InjuryContext,
+    InjuryEvent,
+    PlayerSnapshot,
+    WeeklyStat,
+    context_key,
+    )
 
 FIXTURE = Path(__file__).parents[1] / "fixtures" / "sample_context.json"
 
@@ -66,3 +73,35 @@ def test_event_stream_fields_are_flat_strings_and_round_trip(raw):
     fields = event.to_stream_fields()
     assert all(isinstance(v, str) for v in fields.values())
     assert InjuryEvent.from_stream_fields(fields) == event
+
+def snapshot_data(**overrides):
+    data = {
+        "player_id": "4866",
+        "name": "Saquon Barkley",
+        "team": "PHI",
+        "position": "RB",
+        "injury_status": "Questionable",
+        "roster_status": "Active",
+        "injury_body_part": "Hamstring",
+        "injury_notes": None,
+        "news_updated": "2026-11-05T22:40:46.866Z",
+        "gsis_id": "00-0034844",
+        "injury_since": "2026-11-06T14:05:00Z",
+    }
+    return {**data, **overrides}
+
+def test_player_snapshot_json_round_trip_keeps_injury_since():
+    snap = PlayerSnapshot.model_validate(snapshot_data())
+    restored = PlayerSnapshot.model_validate_json(snap.model_dump_json())
+    assert restored == snap
+    assert restored.injury_since == datetime(2026, 11, 6, 14, 5, tzinfo=UTC)
+
+def test_player_snapshot_rejects_numeric_player_id():
+    with pytest.raises(ValidationError):
+        PlayerSnapshot.model_validate(snapshot_data(player_id=4866))
+
+
+@pytest.mark.parametrize("field", ["news_updated", "injury_since"])
+def test_player_snapshot_datetimes_must_be_timezone_aware(field):
+    with pytest.raises(ValidationError):
+        PlayerSnapshot.model_validate(snapshot_data(**{field: "2026-11-06T14:05:00"}))
