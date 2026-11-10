@@ -7,6 +7,19 @@ services:
     volumes:
       - .:/app
       - sqlite_data:/app/data
+    environment:
+      REDIS_URL: redis://redis:6379/0
+      SMTP_HOST: mailpit
+      SMTP_PORT: "1025"
+      SUMMARY_MODE: ${SUMMARY_MODE:-stub}
+      SUMMARY_SERVICE_URL: ${SUMMARY_SERVICE_URL:-http://summary:8000}
+      CORE_AUTOSCALE: ${CORE_AUTOSCALE:-true}
+      CORE_MIN_WORKERS: ${CORE_MIN_WORKERS:-1}
+      CORE_MAX_WORKERS: ${CORE_MAX_WORKERS:-8}
+      CORE_SEND_DELAY_MS: ${CORE_SEND_DELAY_MS:-0}
+    depends_on:
+      - redis
+      - mailpit
 
   redis:
     image: redis:7

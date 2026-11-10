@@ -11,3 +11,6 @@ data/*.db
 
 build/
 dist/
+.venv/
+*.egg-info/
+.pytest_cache/
