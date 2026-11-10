@@ -3,6 +3,7 @@
 import smtplib
 import socket
 from email.message import EmailMessage
+from html import escape
 from typing import Protocol
 
 from app.core.contracts import NotificationJob
@@ -34,7 +35,42 @@ def build_message(job: NotificationJob, sender: str) -> EmailMessage:
         f"Summary:\n{job.summary}\n\n"
         f"-- Fantasy Football Manager\n"
     )
+    msg.add_alternative(_html(job, who, old, new), subtype="html")
     return msg
+
+
+_STATUS_COLORS = {"out": "#c62828", "ir": "#c62828", "pup": "#c62828", "doubtful": "#ef6c00",
+                  "questionable": "#f9a825", "healthy": "#2e7d32"}
+
+
+def _badge(status: str) -> str:
+    color = _STATUS_COLORS.get(status.lower(), "#546e7a")
+    return (f'<span style="background:{color};color:#fff;padding:2px 10px;border-radius:12px;'
+            f'font-weight:600;font-size:13px">{escape(status)}</span>')
+
+
+def _html(job: NotificationJob, who: str, old: str, new: str) -> str:
+    note = "" if job.summary_ok else (
+        '<p style="color:#78909c;font-size:12px;margin:8px 0 0">'
+        "AI summary unavailable; showing the raw status change.</p>")
+    return f"""\
+<div style="font-family:Segoe UI,Arial,sans-serif;max-width:560px;margin:0 auto;color:#263238">
+  <div style="background:#1b5e20;color:#fff;padding:16px 20px;border-radius:8px 8px 0 0">
+    <div style="font-size:12px;letter-spacing:1px;opacity:.8">FANTASY FOOTBALL MANAGER</div>
+    <div style="font-size:20px;font-weight:600;margin-top:4px">Injury update</div>
+  </div>
+  <div style="border:1px solid #cfd8dc;border-top:0;padding:20px;border-radius:0 0 8px 8px">
+    <p style="margin:0 0 16px">Hi {escape(job.to_name)}, a player you follow has a new injury status.</p>
+    <div style="font-size:18px;font-weight:600">{escape(who)}</div>
+    <div style="margin:10px 0 18px">{_badge(old)} &nbsp;&rarr;&nbsp; {_badge(new)}</div>
+    <div style="background:#f5f7f8;border-left:4px solid #1b5e20;padding:12px 14px;border-radius:4px">
+      <div style="font-size:12px;color:#607d8b;margin-bottom:6px">SUMMARY</div>
+      <div style="line-height:1.5">{escape(job.summary)}</div>{note}
+    </div>
+    <p style="color:#90a4ae;font-size:12px;margin:18px 0 0">
+      Detected {job.detected_at:%Y-%m-%d %H:%M} UTC &middot; event {escape(job.event_id[:8])}</p>
+  </div>
+</div>"""
 
 
 class SmtpMailer:

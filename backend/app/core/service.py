@@ -11,7 +11,7 @@ from app.core.dispatcher import EventDispatcher
 from app.core.mailer import SmtpMailer
 from app.core.metrics import Metrics
 from app.core.summary_client import HttpSummaryClient, StubSummaryClient
-from app.core.workers import EmailWorker, WorkerPool
+from app.core.workers import EmailWorker, Tuning, WorkerPool
 
 log = logging.getLogger(__name__)
 
@@ -28,6 +28,7 @@ class CoreService:
         self.summary = summary
         self.dispatcher = EventDispatcher(self.redis, summary, self.metrics,
                                           consumer=f"core-{socket.gethostname()}")
+        self.tuning = Tuning(settings.send_delay_ms)
         self.pool = WorkerPool(
             self.redis, self._make_worker, self.metrics,
             min_workers=settings.min_workers, max_workers=settings.max_workers,
@@ -37,8 +38,7 @@ class CoreService:
 
     def _make_worker(self, name: str) -> EmailWorker:
         return EmailWorker(name, self.redis, self.mailer, self.metrics,
-                           max_attempts=self.settings.max_attempts,
-                           send_delay_ms=self.settings.send_delay_ms)
+                           max_attempts=self.settings.max_attempts, tuning=self.tuning)
 
     def start(self) -> None:
         log.info("core starting (summary=%s, smtp=%s:%s)", self.settings.summary_mode,

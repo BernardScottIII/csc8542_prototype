@@ -14,15 +14,22 @@ from app.core.metrics import Metrics
 log = logging.getLogger(__name__)
 
 
+class Tuning:
+    """Knobs shared by all workers that can change at runtime (POST /core/workers)."""
+
+    def __init__(self, send_delay_ms: int = 0):
+        self.send_delay_ms = send_delay_ms
+
+
 class EmailWorker:
     def __init__(self, name: str, redis, mailer: Mailer, metrics: Metrics,
-                 max_attempts: int = 3, send_delay_ms: int = 0, poll_timeout_s: int = 1):
+                 max_attempts: int = 3, tuning: Tuning | None = None, poll_timeout_s: int = 1):
         self.name = name
         self._r = redis
         self._mailer = mailer
         self._metrics = metrics
         self._max_attempts = max_attempts
-        self._delay = send_delay_ms / 1000
+        self._tuning = tuning or Tuning()
         self._poll_timeout = poll_timeout_s
         self._stop = threading.Event()
         self._thread: threading.Thread | None = None
@@ -34,8 +41,8 @@ class EmailWorker:
             return False
         job = NotificationJob.model_validate_json(item[1])
         try:
-            if self._delay:
-                time.sleep(self._delay)
+            if self._tuning.send_delay_ms:
+                time.sleep(self._tuning.send_delay_ms / 1000)
             self._mailer.send(job)
         except Exception as exc:
             job = job.model_copy(update={"attempts": job.attempts + 1})

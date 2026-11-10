@@ -168,4 +168,11 @@ def test_email_content():
     msg = build_message(make_job(summary="Barkley returned to practice."), "alerts@x.test")
     assert msg["Subject"] == "Injury update: Saquon Barkley (PHI RB) Out -> Questionable"
     assert msg["To"] == "U <u@example.test>"
-    assert "Barkley returned to practice." in msg.get_content()
+    assert "Barkley returned to practice." in msg.get_body(("plain",)).get_content()
+    html = msg.get_body(("html",)).get_content()
+    assert "Barkley returned to practice." in html and "Questionable" in html
+
+
+def test_email_html_escapes_untrusted_text():
+    msg = build_message(make_job(summary="<script>x</script>"), "alerts@x.test")
+    assert "<script>" not in msg.get_body(("html",)).get_content()

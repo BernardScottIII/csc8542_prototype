@@ -34,6 +34,8 @@ class WorkersIn(BaseModel):
     fixed: int | None = Field(None, ge=1, le=64, description="Pin to N workers (disables autoscale)")
     autoscale_min: int | None = Field(None, ge=1, le=64)
     autoscale_max: int | None = Field(None, ge=1, le=64)
+    send_delay_ms: int | None = Field(None, ge=0, le=10_000,
+                                      description="Artificial per-email cost for load tests")
 
 
 @router.get("/status")
@@ -46,6 +48,7 @@ def status(core: CoreService = Depends(get_core)):
         "min_workers": core.pool.min_workers,
         "max_workers": core.pool.max_workers,
         "queue_depth": core.redis.llen(NOTIFY_QUEUE),
+        "send_delay_ms": core.tuning.send_delay_ms,
         "summary_mode": s.summary_mode,
         "smtp": f"{s.smtp_host}:{s.smtp_port}",
     }
@@ -63,6 +66,8 @@ def reset_metrics(core: CoreService = Depends(get_core)):
 
 @router.post("/workers")
 def set_workers(body: WorkersIn, core: CoreService = Depends(get_core)):
+    if body.send_delay_ms is not None:
+        core.tuning.send_delay_ms = body.send_delay_ms
     if body.fixed is not None:
         core.pool.set_fixed(body.fixed)
     elif body.autoscale_min is not None and body.autoscale_max is not None:
