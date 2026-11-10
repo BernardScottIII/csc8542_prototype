@@ -18,7 +18,7 @@ dependencies = [
 ]
 
 [project.optional-dependencies]
-dev = ["pytest", "fakeredis"]
+dev = ["pytest", "pytest-cov", "fakeredis"]
 
 [tool.setuptools.packages.find]
 include = ["app*"]
