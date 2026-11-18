@@ -11,3 +11,12 @@ data/*.db
 
 build/
 dist/
+
+.venv/
+*.db
+backend/data/
+*.egg-info/
+.pytest_cache/
+.coverage
+htmlcov/
+fixtures-local/
