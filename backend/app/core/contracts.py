@@ -51,8 +51,18 @@ class Change(_In):
 
 
 class InjuryDetails(_In):
+    status: str | None = None
+    roster_status: str | None = None
     body_part: str | None = None
     notes: str | None = None
+    news_updated: str | None = None     # ISO timestamp, passed to summary/ as-is
+
+
+class Article(_In):
+    title: str
+    source: str
+    published_at: str | None = None     # ISO timestamp, passed to summary/ as-is
+    content: str
 
 
 class InjuryContext(_In):
@@ -61,6 +71,7 @@ class InjuryContext(_In):
     player: PlayerRef
     change: Change
     injury: InjuryDetails | None = None
+    articles: list[Article] = Field(default_factory=list)
     followers: list[Follower] = Field(default_factory=list)
 
 
