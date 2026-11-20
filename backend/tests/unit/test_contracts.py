@@ -8,6 +8,7 @@ from pydantic import ValidationError
 from app.data.contracts import (
     InjuryContext,
     InjuryEvent,
+    NewsArticle,
     PlayerSnapshot,
     WeeklyStat,
     context_key,
@@ -25,6 +26,7 @@ def test_sample_context_validates_with_typed_fields(raw):
     assert ctx.injury.since.tzinfo is not None
     assert ctx.injury.news_updated.tzinfo is not None
     assert isinstance(ctx.stats[0], WeeklyStat)
+    assert isinstance(ctx.articles[0], NewsArticle)
 
 def test_context_json_round_trip(raw):
     ctx = InjuryContext.model_validate(raw)
@@ -51,7 +53,8 @@ def test_only_injury_status_change_allowed(raw, field):
     with pytest.raises(ValidationError):
         InjuryContext.model_validate(raw)
 
-@pytest.mark.parametrize("path", [("detected_at",), ("injury", "since")])
+@pytest.mark.parametrize("path", [("detected_at",), ("injury", "since"),
+                                  ("articles", 0, "published_at")])
 def test_datetimes_must_be_timezone_aware(raw, path):
     target = raw
     for key in path[:-1]:
@@ -105,3 +108,17 @@ def test_player_snapshot_rejects_numeric_player_id():
 def test_player_snapshot_datetimes_must_be_timezone_aware(field):
     with pytest.raises(ValidationError):
         PlayerSnapshot.model_validate(snapshot_data(**{field: "2026-11-06T14:05:00"}))
+
+def test_articles_serialize_with_the_summary_services_field_names(raw):
+    ctx = InjuryContext.model_validate(raw)
+    assert ctx.model_dump(mode="json")["articles"] == [{
+        "title": "Barkley (hamstring) limited at practice",
+        "source": "Rotowire via ESPN",
+        "published_at": "2026-11-06T13:30:00Z",
+        "content": "Barkley was a limited participant at Thursday's practice while managing a hamstring injury.",
+    }]
+
+
+def test_context_without_articles_has_an_empty_list(raw):
+    del raw["articles"]
+    assert InjuryContext.model_validate(raw).articles == []

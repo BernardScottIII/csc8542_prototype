@@ -50,6 +50,14 @@ class WeeklyStat(_Model):
     passing_tds: int | None = None
 
 
+class NewsArticle(_Model):
+    """One news item, with the field names the summary service accepts."""
+    title: str
+    source: str
+    published_at: AwareDatetime | None
+    content: str
+
+
 class Follower(_Model):
     user_id: int
     email: str
@@ -65,6 +73,7 @@ class InjuryContext(_Model):
     change: Change
     injury: InjuryDetails
     stats: list[WeeklyStat] | None
+    articles: list[NewsArticle] = []    # newest first; empty when there's no news
     # TODO: Consider making followers optional (None) if needed.
     followers: list[Follower]       # should we allow this to be None?
 

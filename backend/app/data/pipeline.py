@@ -1,4 +1,4 @@
-"""Entire pipeline: fetch, normalize, diff, enrich, publish, and save snapshot."""
+"""Entire pipeline: fetch, normalize, diff, enrich (stats and news), publish, and save snapshot."""
 
 from __future__ import annotations
 
@@ -16,11 +16,13 @@ from app.data.contracts import (
     InjuryContext,
     InjuryDetails,
     InjuryEvent,
+    NewsArticle,
     PlayerRef,
     PlayerSnapshot,
     WeeklyStat,
 )
 from app.data.detector import InjuryChange, diff, next_snapshot
+from app.data.news import NewsProvider
 from app.data.normalize import normalize_players
 from app.data.sources import NflState, PlayerSource
 from app.data.stats import StatsProvider
@@ -62,6 +64,7 @@ class IngestionService:
         publisher: Publisher,
         follows: FollowLookup,
         stats: StatsProvider,
+        news: NewsProvider,
         clock: Callable[[], datetime],
         new_id: Callable[[], str] = lambda: str(uuid.uuid4()),
     ) -> None:
@@ -71,6 +74,7 @@ class IngestionService:
         self._publisher = publisher
         self._follows = follows
         self._stats = stats
+        self._news = news
         self._clock = clock
         self._new_id = new_id
 
@@ -108,6 +112,7 @@ class IngestionService:
                 news_updated=player.news_updated,
             ),
             stats=self._recent_stats(player, state),
+            articles=self._recent_news(player),
             followers=self._follows.followers_of(player.player_id),
         )
 
@@ -117,3 +122,10 @@ class IngestionService:
         except Exception:
             log.exception("stats failed for player %s; publishing with stats: null", player.player_id)
             return None
+
+    def _recent_news(self, player: PlayerSnapshot) -> list[NewsArticle]:
+        try:
+            return self._news.recent_news(player.player_id)
+        except Exception:
+            log.exception("news failed for player %s; publishing with no articles", player.player_id)
+            return []

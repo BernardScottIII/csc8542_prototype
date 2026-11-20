@@ -14,6 +14,7 @@ from app.data.deps import (
     get_state,
 )
 from app.data.league import SleeperLeagueClient
+from app.data.news import NullNews
 from app.data.pipeline import IngestionService
 from app.data.repository import FollowRepository, create_session_factory
 from app.data.router import router
@@ -41,6 +42,7 @@ def client(tmp_path):
             publisher=EventPublisher(fakeredis.FakeRedis(decode_responses=True)),
             follows=repo,
             stats=NullStats(),
+            news=NullNews(),
             clock=lambda: datetime(2026, 11, 9, 12, 0, tzinfo=UTC),
         )
 

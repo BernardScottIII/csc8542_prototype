@@ -29,6 +29,14 @@
             "passing_yards": 0, "passing_tds": 0
         }
     ],
+    "articles": [
+        {
+            "title": "Barkley (hamstring) limited at practice",
+            "source": "Rotowire via ESPN",
+            "published_at": "2026-11-06T13:30:00Z",
+            "content": "Barkley was a limited participant at Thursday's practice while managing a hamstring injury."
+        }
+    ],
     "followers": [
         {
             "user_id": 1, "email": "user1@example.test", "display_name": "User One"
