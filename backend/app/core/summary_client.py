@@ -4,11 +4,26 @@ from typing import Protocol
 
 import httpx
 
-from app.core.contracts import InjuryContext
+from app.core.contracts import InjuryContext, InjuryDetails
 
 
 class SummaryError(Exception):
     pass
+
+
+def summary_request(ctx: InjuryContext) -> dict:
+    """Body for POST /summary/{player_id}; includes the player's current status and news (no follower data)."""
+    injury = ctx.injury or InjuryDetails()
+    return {
+        "player_status": {
+            "injury_status": injury.status,
+            "roster_status": injury.roster_status,
+            "injury_body_part": injury.body_part,
+            "injury_notes": injury.notes,
+            "news_updated": injury.news_updated
+        },
+        "articles": [article.model_dump() for article in ctx.articles],
+    }
 
 
 class SummaryClient(Protocol):
