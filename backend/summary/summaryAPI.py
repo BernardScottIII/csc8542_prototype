@@ -63,7 +63,8 @@ def generate_summary(player_id, player_status, articles):
                 },
             ],
             "temperature": 0.2,
-            "max_tokens": 250,
+            "max_tokens": 2000,     # free models think first; 250 left no room for a summary
+            "reasoning": {"enabled": False}, # thinking used up max_tokens on free models
         },
         timeout=30,
     )
