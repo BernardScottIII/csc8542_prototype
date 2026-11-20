@@ -8,7 +8,7 @@ flowchart LR
     S[Sleeper API] --> D[data/<br/>poll + diff]
     D -- "XADD events:injury<br/>SET context:injury:id" --> R[(Redis)]
     R -- "XREADGROUP core" --> DI[Dispatcher]
-    DI -- "GET /summary/{player_id}" --> SU[summary/<br/>OpenRouter LLM]
+    DI -- "POST /summary/{player_id}<br/>status + news" --> SU[summary/<br/>OpenRouter LLM]
     DI -- "RPUSH notify:queue<br/>1 job per follower" --> Q[(Redis)]
     Q -- BLPOP --> W[Worker pool<br/>1..8, autoscaled]
     W -- SMTP --> M[Mailpit]
@@ -85,7 +85,7 @@ Raw results are in `loadtest/results/`.
 |---|---|---|
 | `REDIS_URL` | `redis://localhost:6379/0` | Shared with data/ |
 | `SMTP_HOST` / `SMTP_PORT` | `localhost` / `1025` | Mailpit (`mailpit` inside compose) |
-| `SUMMARY_MODE` | `stub` | `http` calls `SUMMARY_SERVICE_URL/summary/{player_id}` |
+| `SUMMARY_MODE` | `stub` | `http` POSTs the player's status and news to `SUMMARY_SERVICE_URL/summary/{player_id}` |
 | `SUMMARY_SERVICE_URL` | `http://summary:8000` | summary/ service |
 | `CORE_AUTOSCALE`, `CORE_MIN_WORKERS`, `CORE_MAX_WORKERS` | `true`, `1`, `8` | Worker pool |
 | `CORE_JOBS_PER_WORKER` | `10` | Autoscaler target queue depth per worker |

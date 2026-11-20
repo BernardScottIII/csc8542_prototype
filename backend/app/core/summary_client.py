@@ -1,4 +1,4 @@
-"""Client for the summary component: GET /summary/{player_id} -> {report_count, summary}."""
+"""Client for the summary component: POST /summary/{player_id} with the player's status and news."""
 
 from typing import Protocol
 
@@ -27,16 +27,17 @@ def summary_request(ctx: InjuryContext) -> dict:
 
 
 class SummaryClient(Protocol):
-    def get_summary(self, player_id: str) -> str: ...
+    def get_summary(self, ctx: InjuryContext) -> str: ...
 
 
 class HttpSummaryClient:
-    def __init__(self, base_url: str, timeout_s: float = 45.0):
-        self._client = httpx.Client(base_url=base_url, timeout=timeout_s)
+    def __init__(self, base_url: str, timeout_s: float = 45.0, client: httpx.Client | None = None):
+        self._client = client or httpx.Client(base_url=base_url, timeout=timeout_s)
 
-    def get_summary(self, player_id: str) -> str:
+    def get_summary(self, ctx: InjuryContext) -> str:
+        player_id = ctx.player.id
         try:
-            response = self._client.get(f"/summary/{player_id}")
+            response = self._client.post(f"/summary/{player_id}", json=summary_request(ctx))
             response.raise_for_status()
             text = response.json()["summary"]
         except (httpx.HTTPError, KeyError, TypeError, ValueError) as exc:
@@ -49,8 +50,8 @@ class HttpSummaryClient:
 class StubSummaryClient:
     """Stand-in until summary/ is wired up; keeps the pipeline end-to-end."""
 
-    def get_summary(self, player_id: str) -> str:
-        return f"[stub] AI summary for Sleeper player {player_id} will appear here."
+    def get_summary(self, ctx: InjuryContext) -> str:
+        return f"[stub] AI summary for Sleeper player {ctx.player.id} will appear here."
 
 
 def fallback_summary(ctx: InjuryContext) -> str:

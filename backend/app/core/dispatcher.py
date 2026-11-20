@@ -73,7 +73,7 @@ class EventDispatcher:
 
         # One summary per event, shared by every follower.
         try:
-            summary, ok = self._summary.get_summary(ctx.player.id), True
+            summary, ok = self._summary.get_summary(ctx), True
         except SummaryError as exc:
             log.warning("%s; using fallback text", exc)
             self._metrics.incr("summary_failures")
