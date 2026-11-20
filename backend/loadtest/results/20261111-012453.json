@@ -1,0 +1,94 @@
+{
+  "args": {
+    "host": "http://localhost:8000",
+    "followers": "1,10,100",
+    "events": 5,
+    "send_delay_ms": 100
+  },
+  "rows": [
+    {
+      "followers": 1,
+      "events": 5,
+      "emails": 5,
+      "config": "fixed-1",
+      "p50_s": 0.218,
+      "p95_s": 0.329,
+      "max_s": 0.329,
+      "pct_within_sla": 100.0,
+      "failure_rate": 0.0,
+      "throughput_per_s": 11.872,
+      "peak_workers": 1,
+      "scale_down_s": 0.0
+    },
+    {
+      "followers": 1,
+      "events": 5,
+      "emails": 5,
+      "config": "autoscale-1..8",
+      "p50_s": 0.217,
+      "p95_s": 0.328,
+      "max_s": 0.328,
+      "pct_within_sla": 100.0,
+      "failure_rate": 0.0,
+      "throughput_per_s": 11.865,
+      "peak_workers": 1,
+      "scale_down_s": 0.0
+    },
+    {
+      "followers": 10,
+      "events": 5,
+      "emails": 50,
+      "config": "fixed-1",
+      "p50_s": 2.542,
+      "p95_s": 4.869,
+      "max_s": 5.083,
+      "pct_within_sla": 100.0,
+      "failure_rate": 0.0,
+      "throughput_per_s": 9.66,
+      "peak_workers": 1,
+      "scale_down_s": 0.0
+    },
+    {
+      "followers": 10,
+      "events": 5,
+      "emails": 50,
+      "config": "autoscale-1..8",
+      "p50_s": 0.79,
+      "p95_s": 1.138,
+      "max_s": 1.22,
+      "pct_within_sla": 100.0,
+      "failure_rate": 0.0,
+      "throughput_per_s": 38.074,
+      "peak_workers": 5,
+      "scale_down_s": 3.0
+    },
+    {
+      "followers": 100,
+      "events": 5,
+      "emails": 500,
+      "config": "fixed-1",
+      "p50_s": 26.352,
+      "p95_s": 50.003,
+      "max_s": 52.653,
+      "pct_within_sla": 100.0,
+      "failure_rate": 0.0,
+      "throughput_per_s": 9.48,
+      "peak_workers": 1,
+      "scale_down_s": 0.0
+    },
+    {
+      "followers": 100,
+      "events": 5,
+      "emails": 500,
+      "config": "autoscale-1..8",
+      "p50_s": 4.241,
+      "p95_s": 7.266,
+      "max_s": 7.593,
+      "pct_within_sla": 100.0,
+      "failure_rate": 0.0,
+      "throughput_per_s": 65.064,
+      "peak_workers": 8,
+      "scale_down_s": 5.8
+    }
+  ]
+}
