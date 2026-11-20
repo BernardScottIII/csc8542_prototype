@@ -14,6 +14,7 @@ from sqlalchemy.orm import Session, sessionmaker
 from app.data.cache import EventPublisher, SnapshotStore
 from app.data.config import Settings
 from app.data.league import SleeperLeagueClient
+from app.data.news import EspnNews
 from app.data.pipeline import IngestionService
 from app.data.repository import FollowRepository, create_session_factory
 from app.data.sources import FileSource, NflState, PlayerSource, SleeperApiSource
@@ -43,6 +44,10 @@ def _http() -> httpx.Client:
 @lru_cache
 def _stats() -> NflverseStats:
     return NflverseStats(_http())    # one instance, so its daily cache survives across runs
+
+@lru_cache
+def _news() -> EspnNews:
+    return EspnNews(_http())        # one instance, so its daily ID map cache survives across runs
 
 
 def player_source(settings: Settings, client: httpx.Client) -> PlayerSource:
@@ -77,6 +82,7 @@ def build_ingestion_service(settings: Settings, repo: FollowRepository) -> Inges
         publisher=EventPublisher(client),
         follows=repo,
         stats=_stats(),
+        news=_news(),
         clock=lambda: datetime.now(UTC),
     )
 
