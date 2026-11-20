@@ -9,6 +9,7 @@ from app.data.contracts import (
     InjuryContext,
     InjuryDetails,
     InjuryEvent,
+    NewsArticle,
     PlayerRef,
 )
 from app.data.detector import next_snapshot
@@ -21,7 +22,12 @@ T0 = datetime(2026, 11, 5, 23, 0, tzinfo=UTC)
 T1 = datetime(2026, 11, 6, 23, 0, tzinfo=UTC)
 ALLY = Follower(user_id=1, email="ally@example.test", display_name="Ally")
 SAM = Follower(user_id=2, email="sam@example.test", display_name="Sam")
-
+ARTICLE = NewsArticle(
+    title="Barkley (hamstring) ruled out",
+    source="Rotowire via ESPN",
+    published_at=datetime(2026, 11, 6, 21, 0, tzinfo=UTC),
+    content="Barkey has been ruled out for Sunday's game because of a hamstring injury.",
+)
 
 class FakeStore:
     def __init__(self, log, snapshot=None):
@@ -67,12 +73,21 @@ class FakeStats:
             raise RuntimeError("stats exploded")
         return []
 
+class FakeNews:
+    def __init__(self, fail=False):
+        self.fail = fail
+
+    def recent_news(self, player_id):
+        if self.fail:
+            raise RuntimeError("news exploded")
+        return [ARTICLE] if player_id == "4866" else []
+
 
 def baseline_snapshot():
     return next_snapshot({}, normalize_players(json.loads((FIXTURES / "players_before.json").read_text())), T0)
 
 
-def make_service(log, *, fixture, store, publisher=None, stats=None, now=T1):
+def make_service(log, *, fixture, store, publisher=None, stats=None, news=None, now=T1):
     ids = iter(f"evt-{n}" for n in range(1, 100))
     return IngestionService(
         source=FileSource(FIXTURES / fixture),
@@ -81,6 +96,7 @@ def make_service(log, *, fixture, store, publisher=None, stats=None, now=T1):
         publisher=publisher or FakePublisher(log),
         follows=FakeFollows({"4866": [ALLY, SAM], "9509": [ALLY], "2216": [ALLY]}),
         stats=stats or FakeStats(),
+        news=news or FakeNews(),
         clock=lambda: now,
         new_id=lambda: next(ids),
     )
@@ -119,8 +135,10 @@ def test_change_run_publishes_full_context_for_followed_changes():
             news_updated=datetime(2026, 11, 6, 22, 0, tzinfo=UTC),
         ),
         stats=[],
+        articles=[ARTICLE],
         followers=[ALLY, SAM],
     )
+    assert publisher.contexts[1].articles == []         # no news for player 9509
 
 
 def test_snapshot_is_saved_last_with_injury_since_carried_forward():
@@ -141,6 +159,14 @@ def test_stats_failure_still_publishes_with_null_stats():
     ).run_once()
     assert [c.stats for c in publisher.contexts] == [None, None]
 
+def test_news_failure_still_publishes_with_no_articles():
+    log = []
+    publisher = FakePublisher(log)
+    make_service(
+        log, fixture="players_after.json", store=FakeStore(log, baseline_snapshot()),
+        publisher=publisher, news=FakeNews(fail=True),
+    ).run_once()
+    assert [c.articles for c in publisher.contexts] == [[], []]
 
 def test_publish_failure_keeps_the_old_snapshot_so_the_next_run_retries():
     log = []
