@@ -41,7 +41,7 @@ def parse_weekly_stats(csv_text: str) -> dict[str, list[WeeklyStat]]:
 
 
 def parse_id_map(csv_text: str, column: str = "gsis_id") -> dict[str, str]:
-    """DynastyProcess db_playerids CSV -> sleeper_id -> gsis_id (rows missing either are skipped)."""
+    """DynastyProcess db_playerids CSV -> sleeper_id -> that ID column (rows missing either are skipped)."""
     return {
         row["sleeper_id"]: row[column]
         for row in csv.DictReader(io.StringIO(csv_text))

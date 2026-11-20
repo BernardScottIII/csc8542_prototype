@@ -26,6 +26,7 @@ def test_sample_context_validates_with_typed_fields(raw):
     assert ctx.injury.since.tzinfo is not None
     assert ctx.injury.news_updated.tzinfo is not None
     assert isinstance(ctx.stats[0], WeeklyStat)
+    assert isinstance(ctx.articles[0], NewsArticle)
 
 def test_context_json_round_trip(raw):
     ctx = InjuryContext.model_validate(raw)

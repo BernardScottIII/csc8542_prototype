@@ -26,7 +26,7 @@ ARTICLE = NewsArticle(
     title="Barkley (hamstring) ruled out",
     source="Rotowire via ESPN",
     published_at=datetime(2026, 11, 6, 21, 0, tzinfo=UTC),
-    content="Barkey has been ruled out for Sunday's game because of a hamstring injury.",
+    content="Barkley has been ruled out for Sunday's game because of a hamstring injury.",
 )
 
 class FakeStore:
