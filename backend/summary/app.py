@@ -42,11 +42,21 @@ class Article(BaseModel):
     url: str | None = Field(None, max_length=2048)
 
 
+class StatusChange(BaseModel):
+    """The injury-status change that triggered the alert; None means no injury designation."""
+
+    model_config = ConfigDict(extra="ignore", str_strip_whitespace=True)
+
+    old: str | None = Field(None, max_length=64)
+    new: str | None = Field(None, max_length=64)
+
+
 class SummaryRequest(BaseModel):
-    """Current Sleeper status and selected articles for one player."""
+    """Status change, current Sleeper status and selected articles for one player."""
 
     model_config = ConfigDict(extra="forbid")
 
+    status_change: StatusChange | None = None
     player_status: PlayerStatus
     articles: list[Article] = Field(max_length=20)
 
@@ -124,6 +134,7 @@ def summary(
     try:
         summary_text = generate_summary(
             player_id=player_id,
+            status_change=body.status_change.model_dump() if body.status_change else None,
             player_status=body.player_status.model_dump(exclude_none=True),
             articles=[article.model_dump(exclude_none=True) for article in body.articles],
         )

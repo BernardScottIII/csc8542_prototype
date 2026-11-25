@@ -12,9 +12,11 @@ class SummaryError(Exception):
 
 
 def summary_request(ctx: InjuryContext) -> dict:
-    """Body for POST /summary/{player_id}; includes the player's current status and news (no follower data)."""
+    """Body for POST /summary/{player_id}: the status change that triggered the alert,
+    the player's current status, and news (no follower data)."""
     injury = ctx.injury or InjuryDetails()
     return {
+        "status_change": {"old": ctx.change.old, "new": ctx.change.new},
         "player_status": {
             "injury_status": injury.status,
             "roster_status": injury.roster_status,
