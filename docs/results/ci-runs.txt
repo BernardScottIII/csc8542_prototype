@@ -1,0 +1,10 @@
+completed	success	Merge pull request #7 from BernardScottIII/core-status-change	Build Validation	develop	push	46678979805	46s	2026-12-01T15:25:56Z
+completed	success	Send the injury status change to the summary service	Build Validation	core-status-change	pull_request	45548899240	47s	2026-11-25T04:45:07Z
+completed	success	Merge pull request #6 from BernardScottIII/summary-max-tokens	Build Validation	develop	push	44795268967	36s	2026-11-20T18:42:16Z
+completed	success	Summary: turn off reasoning for free OpenRouter models	Build Validation	summary-max-tokens	pull_request	44794950435	31s	2026-11-20T18:40:14Z
+completed	success	Merge pull request #5 from BernardScottIII/summary	Build Validation	develop	push	44788898317	35s	2026-11-20T18:01:55Z
+completed	success	Summary service	Build Validation	summary	pull_request	44788730768	35s	2026-11-20T18:00:54Z
+completed	success	Merge pull request #4 from BernardScottIII/core-summary	Build Validation	develop	push	44788558058	38s	2026-11-20T17:59:52Z
+completed	success	Core: POST status and news to the summary service	Build Validation	core-summary	pull_request	44787995595	37s	2026-11-20T17:56:10Z
+completed	success	Merge pull request #3 from BernardScottIII/data	Build Validation	develop	push	44784631550	38s	2026-11-20T17:34:46Z
+completed	success	Data: ESPN news in injury contexts	Build Validation	data	pull_request	44784433665	43s	2026-11-20T17:33:32Z

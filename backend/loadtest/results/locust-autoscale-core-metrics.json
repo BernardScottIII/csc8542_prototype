@@ -1,0 +1,322 @@
+{
+    "counters": {
+        "events": 302,
+        "jobs_enqueued": 3020,
+        "sent": 3020
+    },
+    "queue_depth": 0,
+    "dead_letters": 0,
+    "latency_s": {
+        "count": 3020,
+        "p50": 1.007,
+        "p95": 1.455,
+        "max": 2.017
+    },
+    "sla_seconds": 120.0,
+    "pct_within_sla": 100.0,
+    "failure_rate": 0.0,
+    "throughput_per_s": 25.055,
+    "scaling_events": [
+        {
+            "at": "2026-12-01T15:52:04.732755+00:00",
+            "workers": 3,
+            "queue_depth": 18,
+            "reason": "autoscale"
+        },
+        {
+            "at": "2026-12-01T15:52:06.743724+00:00",
+            "workers": 2,
+            "queue_depth": 17,
+            "reason": "autoscale"
+        },
+        {
+            "at": "2026-12-01T15:52:07.748207+00:00",
+            "workers": 3,
+            "queue_depth": 29,
+            "reason": "autoscale"
+        },
+        {
+            "at": "2026-12-01T15:52:08.751196+00:00",
+            "workers": 2,
+            "queue_depth": 14,
+            "reason": "autoscale"
+        },
+        {
+            "at": "2026-12-01T15:52:09.755573+00:00",
+            "workers": 3,
+            "queue_depth": 26,
+            "reason": "autoscale"
+        },
+        {
+            "at": "2026-12-01T15:52:12.766690+00:00",
+            "workers": 2,
+            "queue_depth": 7,
+            "reason": "autoscale"
+        },
+        {
+            "at": "2026-12-01T15:52:13.775110+00:00",
+            "workers": 3,
+            "queue_depth": 29,
+            "reason": "autoscale"
+        },
+        {
+            "at": "2026-12-01T15:52:14.779942+00:00",
+            "workers": 6,
+            "queue_depth": 52,
+            "reason": "autoscale"
+        },
+        {
+            "at": "2026-12-01T15:52:15.787130+00:00",
+            "workers": 5,
+            "queue_depth": 8,
+            "reason": "autoscale"
+        },
+        {
+            "at": "2026-12-01T15:52:16.788970+00:00",
+            "workers": 4,
+            "queue_depth": 8,
+            "reason": "autoscale"
+        },
+        {
+            "at": "2026-12-01T15:52:17.792325+00:00",
+            "workers": 3,
+            "queue_depth": 0,
+            "reason": "autoscale"
+        },
+        {
+            "at": "2026-12-01T15:52:19.799433+00:00",
+            "workers": 2,
+            "queue_depth": 13,
+            "reason": "autoscale"
+        },
+        {
+            "at": "2026-12-01T15:52:20.804468+00:00",
+            "workers": 4,
+            "queue_depth": 35,
+            "reason": "autoscale"
+        },
+        {
+            "at": "2026-12-01T15:52:21.806900+00:00",
+            "workers": 3,
+            "queue_depth": 21,
+            "reason": "autoscale"
+        },
+        {
+            "at": "2026-12-01T15:52:22.812299+00:00",
+            "workers": 2,
+            "queue_depth": 14,
+            "reason": "autoscale"
+        },
+        {
+            "at": "2026-12-01T15:52:23.817223+00:00",
+            "workers": 3,
+            "queue_depth": 26,
+            "reason": "autoscale"
+        },
+        {
+            "at": "2026-12-01T15:52:24.819002+00:00",
+            "workers": 4,
+            "queue_depth": 40,
+            "reason": "autoscale"
+        },
+        {
+            "at": "2026-12-01T15:52:25.825407+00:00",
+            "workers": 3,
+            "queue_depth": 25,
+            "reason": "autoscale"
+        },
+        {
+            "at": "2026-12-01T15:52:27.833942+00:00",
+            "workers": 2,
+            "queue_depth": 14,
+            "reason": "autoscale"
+        },
+        {
+            "at": "2026-12-01T15:52:28.842275+00:00",
+            "workers": 4,
+            "queue_depth": 36,
+            "reason": "autoscale"
+        },
+        {
+            "at": "2026-12-01T15:52:29.849986+00:00",
+            "workers": 3,
+            "queue_depth": 10,
+            "reason": "autoscale"
+        },
+        {
+            "at": "2026-12-01T15:52:31.855388+00:00",
+            "workers": 2,
+            "queue_depth": 19,
+            "reason": "autoscale"
+        },
+        {
+            "at": "2026-12-01T15:52:32.858015+00:00",
+            "workers": 4,
+            "queue_depth": 31,
+            "reason": "autoscale"
+        },
+        {
+            "at": "2026-12-01T15:52:33.860750+00:00",
+            "workers": 3,
+            "queue_depth": 15,
+            "reason": "autoscale"
+        },
+        {
+            "at": "2026-12-01T15:52:34.871660+00:00",
+            "workers": 4,
+            "queue_depth": 40,
+            "reason": "autoscale"
+        },
+        {
+            "at": "2026-12-01T15:52:35.885103+00:00",
+            "workers": 3,
+            "queue_depth": 24,
+            "reason": "autoscale"
+        },
+        {
+            "at": "2026-12-01T15:52:36.886977+00:00",
+            "workers": 2,
+            "queue_depth": 20,
+            "reason": "autoscale"
+        },
+        {
+            "at": "2026-12-01T15:52:37.900628+00:00",
+            "workers": 6,
+            "queue_depth": 52,
+            "reason": "autoscale"
+        },
+        {
+            "at": "2026-12-01T15:52:38.907234+00:00",
+            "workers": 5,
+            "queue_depth": 18,
+            "reason": "autoscale"
+        },
+        {
+            "at": "2026-12-01T15:52:39.908677+00:00",
+            "workers": 4,
+            "queue_depth": 10,
+            "reason": "autoscale"
+        },
+        {
+            "at": "2026-12-01T15:52:40.914142+00:00",
+            "workers": 3,
+            "queue_depth": 0,
+            "reason": "autoscale"
+        },
+        {
+            "at": "2026-12-01T15:52:41.921128+00:00",
+            "workers": 2,
+            "queue_depth": 8,
+            "reason": "autoscale"
+        },
+        {
+            "at": "2026-12-01T15:52:43.933278+00:00",
+            "workers": 4,
+            "queue_depth": 32,
+            "reason": "autoscale"
+        },
+        {
+            "at": "2026-12-01T15:52:44.934870+00:00",
+            "workers": 3,
+            "queue_depth": 16,
+            "reason": "autoscale"
+        },
+        {
+            "at": "2026-12-01T15:52:46.943135+00:00",
+            "workers": 2,
+            "queue_depth": 14,
+            "reason": "autoscale"
+        },
+        {
+            "at": "2026-12-01T15:52:47.948795+00:00",
+            "workers": 3,
+            "queue_depth": 28,
+            "reason": "autoscale"
+        },
+        {
+            "at": "2026-12-01T15:52:49.963521+00:00",
+            "workers": 2,
+            "queue_depth": 14,
+            "reason": "autoscale"
+        },
+        {
+            "at": "2026-12-01T15:52:51.976368+00:00",
+            "workers": 4,
+            "queue_depth": 40,
+            "reason": "autoscale"
+        },
+        {
+            "at": "2026-12-01T15:52:52.982130+00:00",
+            "workers": 3,
+            "queue_depth": 4,
+            "reason": "autoscale"
+        },
+        {
+            "at": "2026-12-01T15:52:53.987873+00:00",
+            "workers": 2,
+            "queue_depth": 8,
+            "reason": "autoscale"
+        },
+        {
+            "at": "2026-12-01T15:52:54.992246+00:00",
+            "workers": 3,
+            "queue_depth": 21,
+            "reason": "autoscale"
+        },
+        {
+            "at": "2026-12-01T15:52:55.994404+00:00",
+            "workers": 2,
+            "queue_depth": 7,
+            "reason": "autoscale"
+        },
+        {
+            "at": "2026-12-01T15:52:57.999974+00:00",
+            "workers": 5,
+            "queue_depth": 43,
+            "reason": "autoscale"
+        },
+        {
+            "at": "2026-12-01T15:52:59.003194+00:00",
+            "workers": 4,
+            "queue_depth": 18,
+            "reason": "autoscale"
+        },
+        {
+            "at": "2026-12-01T15:53:00.009832+00:00",
+            "workers": 3,
+            "queue_depth": 26,
+            "reason": "autoscale"
+        },
+        {
+            "at": "2026-12-01T15:53:01.014239+00:00",
+            "workers": 2,
+            "queue_depth": 19,
+            "reason": "autoscale"
+        },
+        {
+            "at": "2026-12-01T15:53:02.022211+00:00",
+            "workers": 4,
+            "queue_depth": 33,
+            "reason": "autoscale"
+        },
+        {
+            "at": "2026-12-01T15:53:04.032994+00:00",
+            "workers": 3,
+            "queue_depth": 5,
+            "reason": "autoscale"
+        },
+        {
+            "at": "2026-12-01T15:53:05.039937+00:00",
+            "workers": 2,
+            "queue_depth": 0,
+            "reason": "autoscale"
+        },
+        {
+            "at": "2026-12-01T15:53:07.049500+00:00",
+            "workers": 1,
+            "queue_depth": 0,
+            "reason": "autoscale"
+        }
+    ],
+    "workers": 1
+}
