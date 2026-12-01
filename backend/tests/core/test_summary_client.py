@@ -37,8 +37,9 @@ def make_ctx(**overrides):
     return InjuryContext.model_validate(CONTEXT | overrides)
 
 
-def test_request_has_the_players_current_status_and_articles():
+def test_request_has_the_status_change_current_status_and_articles():
     assert summary_request(make_ctx()) == {
+        "status_change": {"old": "Out", "new": "Questionable"},
         "player_status": {
             "injury_status": "Questionable",
             "roster_status": "Active",
@@ -53,6 +54,11 @@ def test_request_has_the_players_current_status_and_articles():
             "content": "Barkley was a limited participant at Thursday's practice while managing a hamstring injury.",
         }],
     }
+
+
+def test_request_keeps_a_cleared_status_as_none():
+    ctx = make_ctx(change={"field": "injury_status", "old": "IR", "new": None})
+    assert summary_request(ctx)["status_change"] == {"old": "IR", "new": None}
 
 
 def test_request_has_no_follower_data():
