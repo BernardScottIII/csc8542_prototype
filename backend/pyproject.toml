@@ -13,5 +13,16 @@ dependencies = [
     "redis",
     "httpx",
     "python-dotenv",
-    "locust"
+    "locust",
+    "pydantic>=2"
 ]
+
+[project.optional-dependencies]
+dev = ["pytest", "pytest-cov", "fakeredis"]
+
+[tool.setuptools.packages.find]
+include = ["app*"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+pythonpath = ["."]

@@ -1,0 +1,46 @@
+{
+    "resultsCount": 4,
+    "feed": [
+        {
+            "id": 1001,
+            "type": "Rotowire",
+            "headline": "Barkley (hamstring) limited at practice",
+            "description": "Barkley (hamstring) limited at practice",
+            "story": "Barkley was a limited participant at Thursday's practice while managing a hamstring injury.",
+            "published": "2026-11-06T13:30:00Z",
+            "premium": false,
+            "playerId": 3929630
+        },
+        {
+            "id": 1002,
+            "type": "Story",
+            "headline": "Week 10 running back rankings",
+            "description": "Every starting running back, ranked for Week 10.",
+            "story": "<h2>Running backs</h2><p>A long league-wide article in HTML.</p>",
+            "published": "2026-11-06T12:00:00Z",
+            "premium": false,
+            "links": {"web": {"href": "https://example.test/fantasy/story/1002"}},
+            "playerId": 3929630
+        },
+        {
+            "id": 1003,
+            "type": "Rotowire",
+            "headline": "Barkley (hamstring) sits out practice",
+            "description": "Barkley (hamstring) sits out practice",
+            "story": "Barkley did not practice Wednesday because of a hamstring injury.",
+            "published": "2026-11-05T21:10:00Z",
+            "premium": false,
+            "playerId": 3929630
+        },
+        {
+            "id": 1004,
+            "type": "Rotowire",
+            "headline": "Barkley update",
+            "description": "",
+            "story": "",
+            "published": "2026-11-04T18:00:00Z",
+            "premium": false,
+            "playerId": 3929630
+        }
+    ]
+}
