@@ -1,0 +1,21 @@
+{
+    "counters": {
+        "events": 302,
+        "jobs_enqueued": 3020,
+        "sent": 3020
+    },
+    "queue_depth": 0,
+    "dead_letters": 0,
+    "latency_s": {
+        "count": 3020,
+        "p50": 110.789,
+        "p95": 212.977,
+        "max": 224.038
+    },
+    "sla_seconds": 120.0,
+    "pct_within_sla": 54.3,
+    "failure_rate": 0.0,
+    "throughput_per_s": 8.81,
+    "scaling_events": [],
+    "workers": 1
+}

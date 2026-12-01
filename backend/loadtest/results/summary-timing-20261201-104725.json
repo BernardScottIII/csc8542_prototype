@@ -1,0 +1,69 @@
+{
+  "args": {
+    "url": "http://localhost:8001",
+    "calls": 10,
+    "pause": 4.0
+  },
+  "summary": {
+    "calls": 10,
+    "ok": 10,
+    "articles": 5,
+    "article_source": "live ESPN",
+    "mean_s": 3.39,
+    "p50_s": 2.569,
+    "p95_s": 8.781,
+    "max_s": 8.781
+  },
+  "rows": [
+    {
+      "call": 1,
+      "status": 200,
+      "seconds": 2.083
+    },
+    {
+      "call": 2,
+      "status": 200,
+      "seconds": 5.953
+    },
+    {
+      "call": 3,
+      "status": 200,
+      "seconds": 3.054
+    },
+    {
+      "call": 4,
+      "status": 200,
+      "seconds": 1.717
+    },
+    {
+      "call": 5,
+      "status": 200,
+      "seconds": 8.781
+    },
+    {
+      "call": 6,
+      "status": 200,
+      "seconds": 1.453
+    },
+    {
+      "call": 7,
+      "status": 200,
+      "seconds": 3.984
+    },
+    {
+      "call": 8,
+      "status": 200,
+      "seconds": 1.935
+    },
+    {
+      "call": 9,
+      "status": 200,
+      "seconds": 1.627
+    },
+    {
+      "call": 10,
+      "status": 200,
+      "seconds": 3.314
+    }
+  ]
+}
